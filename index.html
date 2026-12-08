@@ -17,7 +17,9 @@
     <form class="header-search" role="search" onsubmit="return false">
       <label for="hq" class="sr">음료 검색</label>
       <input id="hq" type="search" placeholder="음료 검색">
-      <button type="submit">검색</button>
+      <button type="submit" aria-label="검색">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </button>
     </form>
     <nav class="nav">
       <h2 class="sr-only">주 메뉴 영역</h2>
@@ -40,11 +42,12 @@
     <div class="inner">
       <div class="hero-main">
         <div class="hero-text">
-          <h1><span class="hero-line">집에서 만드는 카페 음료 레시피,</span><br><em>home cafe.</em></h1>
+          <strong class="hero-line">집에서 만드는 카페 음료 레시피,</strong>
+          <h2>home cafe.</h2>
           <p>원하는 음료를 검색하고 재료부터 만드는 순서까지 한눈에 확인하세요.</p>
         </div>
         <div class="hero-visual">
-          <svg class="hero-ellipse" viewBox="0 0 560 457" aria-hidden="true"><circle cx="280" cy="280" r="280"/></svg>
+          <svg class="hero-ellipse" viewBox="0 0 560 560" aria-hidden="true"><circle cx="280" cy="280" r="280"/></svg>
           <img class="hero-latte" src="img/hero-choco_latte.png" alt="초코 라떼">
         </div>
       </div>
@@ -68,7 +71,7 @@
   <!-- 소개 -->
   <section class="sec intro">
     <div class="inner">
-      <h2 class="intro-title"><span class="intro-title-light">좋아하는 카페 음료,</span><br>이제 집에서 만들어보세요.</h2>
+      <h3 class="intro-title"><span class="intro-title-light">좋아하는 카페 음료,</span><br>이제 집에서 만들어보세요.</h3>
       <ul class="intro-steps">
         <li class="intro-step">
           <h3>원하는 음료 찾기</h3>
@@ -94,7 +97,7 @@
       <div class="sec-head center">
         <div>
           <span class="eyebrow">가장 많이 찾는</span>
-          <h2 class="sec-title">인기 레시피</h2>
+          <h3 class="sec-title">인기 레시피</h3>
         </div>
       </div>
       <div class="pop">
@@ -133,7 +136,7 @@
       <div class="sec-head">
         <div>
           <span class="eyebrow">기분 따라 골라요</span>
-          <h2 class="sec-title">테마별 추천</h2>
+          <h3 class="sec-title">테마별 추천</h3>
         </div>
       </div>
       <div class="swiper theme-swiper" aria-label="테마별 추천 슬라이더">
@@ -198,7 +201,7 @@
       <div class="sec-head">
         <div>
           <span class="eyebrow">방금 올라온</span>
-          <h2 class="sec-title">신규 레시피</h2>
+          <h3 class="sec-title">신규 레시피</h3>
         </div>
       </div>
       <div class="recipes">
@@ -248,13 +251,13 @@
     <img class="notify-img notify-latte" src="img/latte.png" alt="">
     <img class="notify-img notify-fizz" src="img/blueberry-fizz.png" alt="">
     <div class="inner">
-      <h2>
+      <h3>
         <svg class="notify-bell" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 2a1.5 1.5 0 0 0-1.5 1.5v.7C7.6 5 6 7.5 6 10.5v3.6l-1.7 2.4A1 1 0 0 0 5.1 18h13.8a1 1 0 0 0 .8-1.5L18 14.1v-3.6c0-3-1.6-5.5-4.5-6.3v-.7A1.5 1.5 0 0 0 12 2z"/>
           <path d="M9.5 19.5a2.5 2.5 0 0 0 5 0z"/>
         </svg>
         새 레시피가 올라오면 알려드릴게요
-      </h2>
+      </h3>
       <p>신규 레시피가 추가되면 가장 먼저 만나보세요.</p>
       <div class="notify-action">
         <button type="button" class="btn btn-brown" id="notify-btn" aria-pressed="false">신규 레시피 추가 시 알림받기</button>

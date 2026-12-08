@@ -10,12 +10,6 @@
   font-weight: 700;
   font-display: swap;
 }
-@font-face {
-  font-family: 'OwnglyphYuntaeng';
-  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2608211801@font-160/font-160/온글잎 윤탱체.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
 
 :root {
   --white: #ffffff;
@@ -24,7 +18,7 @@
   --brown: #6b4426;
   --board: #2c4538;
   --font-title: 'SchoolSafetyNotification', 'Pretendard', sans-serif;
-  --font-point: 'OwnglyphYuntaeng', 'Pretendard', sans-serif;
+  --font-point: 'Pretendard', sans-serif; /* 온글잎 윤탱체 → Pretendard로 교체 */
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -43,7 +37,7 @@ body {
 }
 
 /* 타이틀·헤딩은 브라운 유지 (본문만 #000) */
-.logo, .sec-title, .intro-title, .sub-title, .pop-center h3, .notify h2, .card-name { color: var(--brown); }
+.logo, .sec-title, .intro-title, .sub-title, .pop-center h3, .notify h3, .card-name { color: var(--brown); }
 .footer .logo { color: var(--cream); }
 
 a { color: inherit; text-decoration: none; }
@@ -56,6 +50,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   outline: 3px solid var(--board);
   outline-offset: 3px;
 }
+/* 검색 입력칸은 클릭해도 아웃라인이 생기므로 제외 (입력 커서로 포커스 확인) */
+.header-search input:focus-visible, .search input:focus-visible { outline: none; }
 
 .inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
@@ -63,7 +59,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 40px; }
 .sec-title { font-family: var(--font-title); font-size: 32px; font-weight: 700; line-height: 1.3; }
 .sec-sub { font-size: 16px; margin-top: 8px; opacity: .8; }
-.eyebrow { font-family: var(--font-point); font-size: 20px; color: var(--board); display: block; margin-bottom: 4px; }
+.eyebrow { font-family: var(--font-point); font-size: 16px; font-weight: 700; color: #333; display: block; margin-bottom: 4px; }
 
 /* 이미지 자리 (img 폴더에 사진을 넣으면 <img>로 교체) */
 .ph {
@@ -90,7 +86,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .header-search { margin-left: auto; display: flex; align-items: center; width: 260px; background: var(--cream); border-radius: 999px; padding: 4px 4px 4px 20px; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .25s, transform .25s, visibility .25s; }
 .header-search input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 16px; height: 36px; }
 .header-search input::placeholder { color: var(--brown); opacity: .55; }
-.header-search button { border: 0; background: var(--board); color: var(--cream); border-radius: 999px; height: 36px; padding: 0 16px; font-size: 16px; font-weight: 600; }
+/* 검색 버튼: 알약 배경 없이 돋보기 아이콘만 */
+.header-search button { border: 0; background: transparent; color: var(--board); width: 36px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: color .2s; }
+.header-search button:hover { color: var(--brown); }
 .header.show-search .header-search { opacity: 1; visibility: visible; transform: none; }
 .nav a { display: block; padding: 8px 20px; border-radius: 999px; font-size: 16px; font-weight: 600; transition: background .2s; }
 .nav a:hover { background: var(--cream); }
@@ -107,24 +105,23 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .hero-main { flex: 1; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
 .hero-visual { position: relative; z-index: 1; display: grid; align-items: center; justify-items: center; }
 .hero-visual > * { grid-area: 1 / 1; justify-self: center; display: block; height: auto; }
-.hero-ellipse { width: 480px; max-width: none; height: auto; fill: var(--hero-color, #6b4426); transition: fill .6s; }
+.hero-ellipse { width: 460px; max-width: none; height: auto; fill: var(--hero-color, #6b4426); transition: fill .6s; }
 .hero-latte { width: 320px; max-width: none; position: relative; }
 .hero .inner { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: left; padding-top: 100px; padding-bottom: 60px; }
 .hero-text { position: relative; z-index: 3; max-width: 340px; }
-.hero h1 { font-family: var(--font-point); font-size: 36px; font-weight: 400; line-height: 1.2; letter-spacing: -1px; color: var(--board); }
-.hero h1 em { font-style: normal; font-family: var(--font-title); font-size: 2em; font-weight: 700; color: var(--brown); }
+.hero-line { display: block; font-family: var(--font-point); font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -1px; color: #333; }
+.hero h2 { font-family: var(--font-title); font-size: 72px; font-weight: 700; line-height: 1.2; letter-spacing: -1px; color: var(--brown); white-space: nowrap; }
 .hero-text p { font-size: 18px; margin-top: 20px; color: #333; }
 /* 왼쪽 텍스트: h1 첫 줄 → em → p 순서로 왼쪽에서 오른쪽으로 들어오며 페이드인 */
-.hero-line, .hero h1 em { display: inline-block; }
 .hero-line { animation: hero-text-in .7s ease-out .5s backwards; }
-.hero h1 em { animation: hero-text-in .7s ease-out 1s backwards; }
+.hero h2 { animation: hero-text-in .7s ease-out 1s backwards; }
 .hero-text p { animation: hero-text-in .7s ease-out 1.5s backwards; }
 @keyframes hero-text-in {
   from { opacity: 0; transform: translateX(-40px); }
   to { opacity: 1; transform: translateX(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-line, .hero h1 em, .hero-text p { animation: none; }
+  .hero-line, .hero h2, .hero-text p { animation: none; }
 }
 .hero-bottom { position: relative; z-index: 3; width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .search { display: flex; align-items: center; width: 100%; background: var(--white); color: var(--brown); border-radius: 999px; padding: 8px 8px 8px 28px; max-width: 520px; }
@@ -298,11 +295,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .notify-latte { left: 28%; bottom: -80px; width: 210px; }
 .footer { position: relative; z-index: 1; }
 @media (max-width: 960px) { .notify-img { display: none; } }
-.notify h2 { font-family: var(--font-title); font-size: 24px; font-weight: 700; }
+.notify h3 { font-family: var(--font-title); font-size: 24px; font-weight: 700; }
 .notify p { font-size: 16px; margin: 8px 0 28px; opacity: .8; }
 .notify .btn { border: 0; padding: 16px 40px; font-family: var(--font-title); font-weight: 400; font-size: 26px; background: var(--board); color: var(--white); }
 .notify .btn[aria-pressed="true"] { background: var(--brown); }
-.notify h2 { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.notify h3 { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .notify-bell { flex: none; color: var(--board); }
 /* 버튼 클릭 시 텍스트가 교체되므로 포인터는 버튼 바깥 래퍼에 둠 */
 .notify-action { position: relative; display: inline-block; }
@@ -341,13 +338,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* ===== 반응형 ===== */
 @media (max-width: 960px) {
-  .hero h1 { font-size: 28px; }
+  .hero-line { font-size: 22px; }
+  .hero h2 { font-size: 56px; }
   /* 모바일/태블릿: 텍스트 위, 이미지 그룹 아래, 텍스트 중앙 정렬 */
   .hero { height: auto; flex-direction: column; }
   .hero .inner { text-align: center; }
   .hero-main { flex-direction: column; justify-content: center; gap: 32px; margin-bottom: 32px; }
   .hero-text { max-width: none; }
-  .hero-ellipse { width: 360px; }
+  .hero-ellipse { width: 340px; }
   .hero-latte { width: 240px; }
   .pop { grid-template-columns: 1fr; gap: 40px; }
   .pop-center { order: -1; }
@@ -365,10 +363,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   /* 모바일: 헤더 검색폼은 헤더 아래 띠로 나타남 (본문이 밀리지 않게 absolute) */
   .header-search { position: absolute; top: 100%; left: 0; right: 0; width: auto; border-radius: 0; background: var(--white); padding: 8px 24px 12px; }
   .header-search input { background: var(--cream); border-radius: 999px 0 0 999px; padding-left: 20px; }
-  .header-search button { border-radius: 0 999px 999px 0; }
+  .header-search button { background: var(--cream); border-radius: 0 999px 999px 0; width: 48px; }
   .sec { padding: 60px 0; }
   .hero .inner { padding-top: 60px; padding-bottom: 40px; }
-  .hero h1 { font-size: 22px; }
+  .hero-line { font-size: 18px; }
+  .hero h2 { font-size: 44px; }
   .intro-title { font-size: 28px; }
   .intro-steps { flex-direction: column; gap: 12px; margin-top: 40px; }
   .intro-step { padding: 28px 24px; }
