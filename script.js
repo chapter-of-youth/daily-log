@@ -89,8 +89,36 @@
   var steps = document.querySelector('.intro-steps');
   if (introSec && steps) {
     steps.classList.add('will-reveal');
+
+    // 레시피 수 카운팅: 단계 3개 등장(총 1s)이 거의 끝나갈 무렵 0 → 목표값으로 증가, 처음 한 번만 재생
+    var countEl = document.getElementById('recipe-count');
+    var countTarget = countEl ? parseInt(countEl.textContent, 10) || 0 : 0;
+    var countReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var COUNT_DELAY = 700; // 단계가 보이기 시작한 뒤 카운팅 시작까지(ms)
+    var COUNT_DURATION = 2000; // 카운팅 시간(ms)
+    var countPlayed = !countEl || countReduce; // 동작 줄이기 설정이면 재생하지 않고 128 그대로
+
+    if (!countPlayed) countEl.textContent = '0';
+
+    var startCount = function () {
+      var start = null;
+      var step = function (now) {
+        if (start === null) start = now;
+        var t = Math.min((now - start) / COUNT_DURATION, 1);
+        var eased = 1 - Math.pow(1 - t, 3); // easeOutCubic: 끝으로 갈수록 천천히
+        countEl.textContent = Math.round(countTarget * eased);
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
     var checkReveal = function () {
-      steps.classList.toggle('in-view', introSec.getBoundingClientRect().top <= 300);
+      var inView = introSec.getBoundingClientRect().top <= 300;
+      steps.classList.toggle('in-view', inView);
+      if (inView && !countPlayed) {
+        countPlayed = true;
+        setTimeout(startCount, COUNT_DELAY);
+      }
     };
     window.addEventListener('scroll', checkReveal, { passive: true });
     checkReveal();

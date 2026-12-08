@@ -161,7 +161,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .intro-steps.will-reveal .intro-step { opacity: 1; transform: none; transition: none; }
 }
 .intro-count { display: inline-flex; align-items: baseline; gap: 8px; background: var(--cream); border-radius: 999px; padding: 12px 32px; margin-top: 60px; font-size: 16px; font-weight: 600; }
-.intro-count strong { font-family: var(--font-title); font-size: 32px; line-height: 1.2; color: var(--board); }
+.intro-count strong { font-family: var(--font-title); font-size: 32px; line-height: 1.2; color: var(--board); display: inline-block; min-width: 3ch; text-align: center; font-variant-numeric: tabular-nums; } /* 카운팅 중 자릿수가 바뀌어도 폭 고정 */
 
 /* ===== 인기 레시피 ===== */
 /* 위 레이어: 딸기잼(상단에 가로 전체) / 아래 레이어: 기존 배경 */
