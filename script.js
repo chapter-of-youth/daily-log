@@ -8,9 +8,26 @@
     }, { rootMargin: '-' + header.offsetHeight + 'px 0px 0px 0px' }).observe(hero);
   }
 
+  // 모바일 햄버거 메뉴: 버튼으로 열고 닫기 (링크 클릭·Esc·바깥 클릭 시 닫힘)
+  var navToggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('nav-menu');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    header.classList.toggle('menu-open', open);
+    navToggle.setAttribute('aria-expanded', open);
+    navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  }
+  navToggle.addEventListener('click', function () {
+    setMenu(navToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('click', function (e) { if (!header.contains(e.target)) setMenu(false); });
+  window.matchMedia('(min-width: 403px)').addEventListener('change', function () { setMenu(false); });
+
   // 테마 슬라이더 (Swiper)
-  // 모바일(~960px): 가운데 정렬 + loop, 가운데 슬라이드 이미지를 섹션 배경과 연동
-  // 데스크탑(961px~): 3장씩, 카드에 마우스를 올리면 그 이미지로 섹션 배경 교체 (마지막 호버 유지)
+  // 모바일/태블릿(~768px): 가운데 정렬 + loop, 가운데 슬라이드 이미지를 섹션 배경과 연동
+  // 데스크탑(769px~): 3장씩, 카드에 마우스를 올리면 그 이미지로 섹션 배경 교체 (마지막 호버 유지)
   var themeSec = document.querySelector('.theme-bg');
   var layers = themeSec.querySelectorAll('.theme-bg-layer');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.theme-swiper .theme')); // loop 복제 전에 원본 확보
@@ -25,7 +42,7 @@
     layers.forEach(function (l, n) { l.classList.toggle('on', n === curLayer); });
   }
 
-  var desktop = window.matchMedia('(min-width: 961px)');
+  var desktop = window.matchMedia('(min-width: 769px)');
   cards.forEach(function (card) {
     card.addEventListener('mouseenter', function () {
       if (desktop.matches) setBg(card.dataset.bg);
@@ -41,7 +58,7 @@
     spaceBetween: 12,
     pagination: { el: '.theme-swiper .swiper-pagination', clickable: true },
     breakpoints: {
-      961: { loop: false, centeredSlides: false, slidesPerView: 3, slidesPerGroup: 3, spaceBetween: 20 }
+      769: { loop: false, centeredSlides: false, slidesPerView: 3, slidesPerGroup: 3, spaceBetween: 20 }
     },
     on: {
       slideChange: function (sw) {

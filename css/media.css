@@ -1,0 +1,115 @@
+/* 반응형 (미디어 쿼리) — style.css 다음에 불러올 것
+   기준: 1920px(style.css) → 1024px → 768px → 402px, 이 네 단계만 사용 (큰 값 → 작은 값 순서 유지) */
+
+/* ===== 1024px 이하 ===== */
+@media (max-width: 1024px) {
+  /* 마우스를 따라 움직이는 초콜릿 부스러기 이미지 숨김 */
+  .hero-choco-bg, .hero-choco-fx { display: none; }
+  /* 히어로 위쪽 여백·간격을 줄여 검색폼이 잘리지 않게 위로 올림 */
+  .hero .inner { padding-top: 48px; padding-bottom: 40px; }
+  .hero-main { gap: 24px; margin-bottom: 24px; }
+}
+
+/* ===== 768px 이하 (태블릿) ===== */
+@media (max-width: 768px) {
+  /* 헤더: 로고는 고정, 검색폼은 남는 폭에 맞춰 줄어들고 메뉴 간격은 좁힘 */
+  .header-search { flex: 0 1 260px; min-width: 120px; }
+  .nav { margin-left: 16px; }
+  .nav a { padding: 8px 14px; }
+
+  /* 히어로: 텍스트 위, 이미지 그룹 아래, 텍스트 중앙 정렬 */
+  .hero-line { font-size: 22px; }
+  .hero h2 { font-size: 56px; }
+  .hero { height: auto; flex-direction: column; }
+  .hero .inner { text-align: center; flex: 1; } /* 세로(column) 배치에서도 .inner가 히어로 높이를 꽉 채우도록 */
+  .hero-main { flex-direction: column; justify-content: center; gap: 32px; margin-bottom: 56px; }
+  .hero-text { max-width: none; }
+  .hero-visual { width: 440px; max-width: 100%; margin-top: 24px; } /* 이미지 블록 키우고 아래로 내림 */
+  .hero-latte { width: 70.6%; } /* 원 대비 음료 이미지 비율 유지 */
+
+  /* 소개 3단계: 세로 배치 (구분선도 가로선으로) */
+  .intro-steps { flex-direction: column; gap: 12px; margin-top: 40px; }
+  .intro-step { padding: 28px 24px; }
+  .intro-step:not(:last-child)::after { top: auto; bottom: -6px; left: 24px; right: 24px; width: auto; height: 1px; }
+
+  /* 인기 레시피 */
+  .pop-bg { background-size: 110% 40%; } /* 딸기잼 이미지 크기 (가로 110%, 세로 섹션의 40%) */
+  /* 음료 이미지는 위에 한 줄로, 재료·레시피는 아래에서 2열 (402px 이하에서는 다시 1열) */
+  .pop { grid-template-columns: 1fr 1fr; gap: 40px 32px; }
+  .pop-center { order: -1; grid-column: 1 / -1; }
+  /* 재료·레시피를 각각 흰색 카드로 묶음 (높이는 stretch로 동일) */
+  .pop-col { padding: 28px 24px; background: var(--white); border-radius: 16px; }
+  .pop-img { width: 100%; max-width: 360px; margin: 40px auto 0; }
+  .pop-left { text-align: left; }
+  .pop-left li { flex-direction: row; }
+  .pop-list li, .pop-right .more-btn { transform: none; }
+  /* 호버가 없는 터치 환경: 레시피 '더보기' 버튼을 처음부터 펼쳐서 노출 */
+  .more-btn .label { max-width: 5em; opacity: 1; padding-right: 18px; }
+
+  /* 테마 슬라이더: .inner 여백 때문에 이웃 슬라이드가 뚝 잘리던 것을 화면 끝까지 확장하고,
+     양쪽 끝을 투명 그라데이션으로 흐리게 (왼쪽=이전, 오른쪽=다음 슬라이드) */
+  .theme-swiper {
+    margin: 0 -24px; padding: 4px 24px 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+  }
+
+  /* 신규 레시피 */
+  .recipes { flex-direction: column; }
+  .mini { width: 280px; }
+
+  /* 알림받기: 장식 음료 이미지는 일단 숨김 (위치 조정 후 숨김 해제 예정) */
+  .notify-img { display: none; }
+  .notify-fizz { }
+  .notify-latte { }
+}
+
+/* ===== 402px 이하 (모바일) ===== */
+@media (max-width: 402px) {
+  /* 헤더: 높이·로고 축소, 메뉴는 햄버거 버튼(가로선 3개)으로 열고 닫음 */
+  .header .inner { height: 64px; }
+  .logo { font-size: 24px; }
+  .nav-toggle { display: block; margin-right: -8px; }
+  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; margin-left: 0; background: var(--white); padding: 8px 24px 16px; box-shadow: 0 8px 16px rgba(0, 0, 0, .08); }
+  .nav.open { display: block; }
+  .nav ul { flex-direction: column; gap: 0; }
+  .nav a { padding: 14px 16px; font-size: 18px; border-radius: 12px; }
+  /* 헤더 검색폼은 헤더 아래 띠로 나타남 (본문이 밀리지 않게 absolute) */
+  .header-search { position: absolute; top: 100%; left: 0; right: 0; width: auto; border-radius: 0; background: var(--white); padding: 8px 24px 12px; }
+  .header-search input { background: var(--cream); border-radius: 999px 0 0 999px; padding-left: 20px; }
+  .header-search button { background: var(--cream); border-radius: 0 999px 999px 0; width: 48px; }
+  .header.menu-open .header-search { opacity: 0; visibility: hidden; } /* 메뉴가 열려 있는 동안 검색 띠는 숨김 */
+
+  .sec { padding: 60px 0; }
+  .sec-head { flex-direction: column; align-items: flex-start; }
+  .sec-title { font-size: 28px; }
+
+  /* 히어로 */
+  .hero .inner { padding-top: 60px; padding-bottom: 40px; }
+  .hero-main { gap: 4px; margin-bottom: 24px; }
+  .hero-visual { width: 300px; } /* 원·음료 이미지 축소 (음료는 원 대비 70.6% 비율 유지) */
+  .hero-line { font-size: 18px; }
+  .hero h2 { font-size: 44px; }
+  .hero-text p { margin-top: 8px; }
+
+  /* 소개 */
+  .intro-title { font-size: 28px; }
+
+  /* 인기 레시피: 재료·레시피 1열 */
+  .pop { grid-template-columns: 1fr; }
+
+  /* 테마 슬라이더 */
+  .theme { min-height: 200px; }
+  .theme .ph { padding: 12px; }
+  .theme b { font-size: 18px; }
+
+  /* 신규 레시피: 이미지 위 / 텍스트 아래 */
+  .card { flex-direction: column; }
+  .card .ph { flex: none; height: 220px; min-height: 0; }
+  .card-body { padding: 20px; }
+  /* 이런 레시피도 있어요: 슬라이드 폭만 축소 */
+  .mini { width: 220px; height: 140px; }
+
+  /* 푸터 */
+  .footer .inner { flex-direction: column; }
+}
