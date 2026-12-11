@@ -81,6 +81,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .nav { display: flex; gap: 8px; margin-left: 24px; }
 .nav ul { display: flex; gap: 8px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+br.mobile-only { display: none; } /* 모바일(402px 이하)에서만 줄바꿈 (media.css에서 켬) */
 
 /* 헤더 검색폼: 히어로를 지나면 나타남 */
 /* 햄버거 메뉴 버튼: 모바일(media.css)에서만 표시. 가로선 3개, 열리면 X로 변형 */
@@ -139,7 +140,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .search input::placeholder { color: var(--brown); opacity: .55; }
 .search button { border: 0; background: var(--board); color: var(--cream); border-radius: 999px; height: 44px; padding: 0 28px; font-weight: 600; }
 .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 20px; }
-.tag { background: var(--cream); color: var(--brown); border-radius: 999px; padding: 8px 16px; font-size: 16px; font-weight: 600; }
+.tag { display: block; background: var(--cream); color: var(--brown); border-radius: 999px; padding: 8px 16px; font-size: 16px; font-weight: 600; }
 .tag:hover { background: var(--board); color: #fff; }
 
 /* ===== 소개 ===== */

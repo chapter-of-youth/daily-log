@@ -66,6 +66,9 @@
 
 /* ===== 402px 이하 (모바일) ===== */
 @media (max-width: 402px) {
+  /* 범용 클래스 */
+  br.mobile-only { display: inline; }
+
   /* 헤더: 높이·로고 축소, 메뉴는 햄버거 버튼(가로선 3개)으로 열고 닫음 */
   .header .inner { height: 64px; }
   .logo { font-size: 24px; }
@@ -82,21 +85,34 @@
 
   .sec { padding: 60px 0; }
   .sec-head { flex-direction: column; align-items: flex-start; }
+  .sec-head.center { align-items: center; } /* 가운데 정렬 제목(인기 레시피)은 모바일에서도 가운데 유지 */
   .sec-title { font-size: 28px; }
 
   /* 히어로 */
-  .hero .inner { padding-top: 60px; padding-bottom: 40px; }
+  .hero .inner { padding-top: 36px; padding-bottom: 40px; }
   .hero-main { gap: 4px; margin-bottom: 24px; }
   .hero-visual { width: 240px; } /* 원·음료 이미지 축소 (음료는 원 대비 70.6% 비율 유지) */
-  .hero-line { font-size: 18px; }
+  .hero-line { font-size: 16px; }
   .hero h2 { font-size: 44px; }
-  .hero-text p { margin-top: 8px; }
+  .hero-text p { margin-top: 8px; font-size: 14px; }
+
+  .search { padding: 2px 4px 2px 12px; }
+  .search input { font-size: 14px; }
+  .search button { height: 36px; font-size: 14px; padding: 0 24px; }
+
+  .tag { font-size: 13px; padding: 4px 12px; }
 
   /* 소개 */
   .intro-title { font-size: 28px; }
+  .intro-count { font-size: 14px; }
 
   /* 인기 레시피: 재료·레시피 1열 */
   .pop { grid-template-columns: 1fr; }
+  .pop-bg { background-size: 100% 20%; }
+
+  .pop-center h3 { font-size: 24px; }
+
+  .meta span { font-size: 13px; padding: 4px 12px; }
 
   /* 테마 슬라이더 */
   .theme { min-height: 200px; }
@@ -109,6 +125,11 @@
   .card-body { padding: 20px; }
   /* 이런 레시피도 있어요: 슬라이드 폭만 축소 */
   .mini { width: 220px; height: 140px; }
+
+  /* 알림받기 */
+  .notify h3 { font-size: 20px; }
+  .notify p { font-size: 13px; }
+  .notify .btn { font-size: 22px; padding: 12px 32px; }
 
   /* 푸터 */
   .footer .inner { flex-direction: column; }
