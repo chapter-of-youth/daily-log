@@ -33,7 +33,6 @@
   .intro-step:not(:last-child)::after { top: auto; bottom: -6px; left: 24px; right: 24px; width: auto; height: 1px; }
 
   /* 인기 레시피 */
-  .pop-bg { background-size: 110% 40%; } /* 딸기잼 이미지 크기 (가로 110%, 세로 섹션의 40%) */
   /* 음료 이미지는 위에 한 줄로, 재료·레시피는 아래에서 2열 (402px 이하에서는 다시 1열) */
   .pop { grid-template-columns: 1fr 1fr; gap: 40px 32px; }
   .pop-center { order: -1; grid-column: 1 / -1; }
@@ -108,8 +107,6 @@
 
   /* 인기 레시피: 재료·레시피 1열 */
   .pop { grid-template-columns: 1fr; }
-  .pop-bg { background-size: 100% 20%; }
-
   .pop-center h3 { font-size: 24px; }
 
   .meta span { font-size: 13px; padding: 4px 12px; }
