@@ -87,7 +87,7 @@
   /* 히어로 */
   .hero .inner { padding-top: 60px; padding-bottom: 40px; }
   .hero-main { gap: 4px; margin-bottom: 24px; }
-  .hero-visual { width: 300px; } /* 원·음료 이미지 축소 (음료는 원 대비 70.6% 비율 유지) */
+  .hero-visual { width: 240px; } /* 원·음료 이미지 축소 (음료는 원 대비 70.6% 비율 유지) */
   .hero-line { font-size: 18px; }
   .hero h2 { font-size: 44px; }
   .hero-text p { margin-top: 8px; }
